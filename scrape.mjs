@@ -176,7 +176,7 @@ const all = [], errors = [];
 for (const [name, fn] of [['ECM', ecm], ['RFFM', rffm], ['FBM', fbm], ['FMVB', fmvb]]) {
   try { const recs = await fn(); console.log(name, recs.length, 'equipos'); if (!recs.length) throw new Error('0 equipos'); all.push(...recs.map(pack)); }
   catch (e) {
-    console.error('Fallo en', name, e.message); errors.push(name);
+    console.error('Fallo en', name, e.message, e.cause?.code || '', e.cause?.message || ''); errors.push(name);
     // si una fuente falla, se conservan sus datos anteriores
     if (prev) for (const r of prev.r.filter(r => r[0] === name)) { for (const m of r[8]) if (m[6] >= 0) m[6] = vx(prev.v[m[6]]); all.push(r); }
   }
