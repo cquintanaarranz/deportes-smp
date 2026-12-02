@@ -41,7 +41,7 @@ function pack(r) {
 async function ecm() {
   const B = 'https://juegosdeportivos.ecmadrid.org';
   const list = async u => { const j = await get(B + u); return (j.data || j).filter(x => x.Id); };
-  const page = await get(B + '/Clasificacion/ClasificacionTemporada', 'text');
+  const page = await get(B + '/Clasificacion/ClasificacionTemporada', 'text', 1);
   const temp = +((page.match(/onClasificacionTemporadaValueChanged,"value":(\d+)/) || [])[1] || 12);
   const cl = async (g, dep, j = 0) => JSON.parse(await get(`${B}/Clasificaciones/ObtenerClasificacionJornadaGrupo?IdGrupo=${g}&IdJornada=${j}&IdDeporte=${dep}&IdEquipo=0`));
   const DN = { 1: 'Baloncesto', 2: 'Fútbol sala', 3: 'Voleibol' };
