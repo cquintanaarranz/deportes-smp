@@ -1,0 +1,20 @@
+name: Prueba ECM
+on:
+  push:
+    branches: [prueba-ecm]
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 8
+    defaults: { run: { shell: bash } }
+    steps:
+      - run: curl -s https://api.ipify.org; echo
+      - run: nslookup juegosdeportivos.ecmadrid.org || true
+      - run: curl -sS -m 25 -o /dev/null -w "https %{http_code} %{time_total}\n" https://juegosdeportivos.ecmadrid.org/Clasificacion/ClasificacionTemporada || true
+      - run: curl -sS -m 25 -o /dev/null -w "http %{http_code} %{time_total}\n" http://juegosdeportivos.ecmadrid.org/ || true
+      - run: curl -6 -sS -m 25 -o /dev/null -w "ipv6 %{http_code}\n" https://juegosdeportivos.ecmadrid.org/ || true
+      - run: curl -sS -m 25 -o /dev/null -w "www %{http_code}\n" https://www.ecmadrid.org/ || true
